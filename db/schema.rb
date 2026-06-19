@@ -10,7 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_18_225733) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_19_172207) do
+  create_table "tags", force: :cascade do |t|
+    t.string "color", default: "#6b7280", null: false
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_tags_on_name", unique: true
+  end
+
   create_table "template_applications", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.date "period_start", null: false
@@ -47,12 +55,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_18_225733) do
     t.datetime "end_at", null: false
     t.text "notes"
     t.datetime "start_at", null: false
+    t.integer "tag_id"
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.index ["end_at"], name: "index_time_blocks_on_end_at"
     t.index ["start_at"], name: "index_time_blocks_on_start_at"
+    t.index ["tag_id"], name: "index_time_blocks_on_tag_id"
   end
 
   add_foreign_key "template_applications", "templates"
   add_foreign_key "template_blocks", "templates"
+  add_foreign_key "time_blocks", "tags"
 end

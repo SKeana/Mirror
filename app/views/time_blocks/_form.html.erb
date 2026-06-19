@@ -31,8 +31,23 @@
   </div>
 
   <label class="tb-form__row">
-    <span>Color</span>
-    <%= f.color_field :color, value: (time_block.color.presence || "#3b82f6") %>
+    <span>Tag</span>
+    <%= f.text_field :tag_name, value: time_block.tag&.name,
+          list: "tb-existing-tags", autocomplete: "off",
+          placeholder: "e.g. Work, Family, Gym (leave blank for none)",
+          data: { controller: "tag-color", action: "change->tag-color#sync",
+                  tag_color_map_value: (@existing_tags || []).each_with_object({}) { |t, h| h[t.name] = t.color }.to_json } %>
+    <datalist id="tb-existing-tags">
+      <% (@existing_tags || []).each do |t| %>
+        <option value="<%= t.name %>"></option>
+      <% end %>
+    </datalist>
+  </label>
+
+  <label class="tb-form__row">
+    <span>Color <span class="tb-form__hint">(overrides the tag color)</span></span>
+    <%= f.color_field :color, value: (time_block.color.presence || "#3b82f6"),
+          data: { tag_color_target: "color" } %>
   </label>
 
   <div class="tb-form__actions">

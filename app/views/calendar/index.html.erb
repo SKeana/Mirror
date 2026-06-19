@@ -44,6 +44,9 @@
                       style: "top: #{top_pct}%; height: #{height_pct}%; background: #{block.color};" do %>
             <span class="tb-block__title"><%= block.title %></span>
             <span class="tb-block__time"><%= block.start_at.strftime("%H:%M") %>–<%= block.end_at.strftime("%H:%M") %></span>
+            <% if block.tag %>
+              <span class="tb-block__tag"><%= block.tag.name %></span>
+            <% end %>
           <% end %>
         <% end %>
       </div>

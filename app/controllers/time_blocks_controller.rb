@@ -7,10 +7,12 @@ class TimeBlocksController < ApplicationController
       end_at:   parse_time(params[:end_at])   || default_end,
       color:    "#3b82f6"
     )
+    @existing_tags = Tag.order(:name)
   end
 
   def create
     @time_block = TimeBlock.new(time_block_params)
+    @time_block.tag = resolve_tag(params.dig(:time_block, :tag_name), @time_block.color)
     if @time_block.save
       redirect_to redirect_target(@time_block.start_at.to_date), notice: "Block created."
     else
@@ -19,10 +21,13 @@ class TimeBlocksController < ApplicationController
   end
 
   def edit
+    @existing_tags = Tag.order(:name)
   end
 
   def update
-    if @time_block.update(time_block_params)
+    @time_block.assign_attributes(time_block_params)
+    @time_block.tag = resolve_tag(params.dig(:time_block, :tag_name), @time_block.color)
+    if @time_block.save
       redirect_to redirect_target(@time_block.start_at.to_date), notice: "Block updated."
     else
       render :edit, status: :unprocessable_entity
@@ -43,6 +48,12 @@ class TimeBlocksController < ApplicationController
 
   def time_block_params
     params.require(:time_block).permit(:title, :notes, :color, :start_at, :end_at)
+  end
+
+  # Convert the virtual tag_name field into a Tag record (creating one if
+  # the name is new). Blank name -> no tag.
+  def resolve_tag(name, fallback_color)
+    Tag.find_or_create_by_name(name, default_color: fallback_color.presence || "#6b7280")
   end
 
   def parse_time(str)

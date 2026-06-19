@@ -1,4 +1,6 @@
 class TimeBlock < ApplicationRecord
+  belongs_to :tag, optional: true
+
   validates :title, presence: true
   validates :start_at, :end_at, presence: true
   validate  :end_after_start
