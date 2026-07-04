@@ -40,6 +40,15 @@
     <span aria-hidden="true">&#9728;&#65039;/&#127769;</span>
   </button>
 
+  <input type="color"
+         class="toolbar__accent-picker"
+         value="#157811"
+         data-controller="accent-color"
+         data-action="input->accent-color#change"
+         aria-label="Choose accent color"
+         title="Choose accent color">
+
+
   <%= link_to "›", @next_url,
               class: "toolbar__nav",
               aria: { label: "Next #{@view}" } %>
